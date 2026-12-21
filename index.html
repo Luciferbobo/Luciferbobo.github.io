@@ -151,25 +151,6 @@
       .header-card .links {
         font-size: 0.85em;
       }
-      @media (max-width: 600px) {
-        .work-item,
-        .education-item {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-        .work-info,
-        .education-info { max-width: 100%; }
-        .work-image,
-        .education-image {
-          margin-left: 0;
-          margin-top: 8px;
-        }
-        .posts .teaser {
-          width: 120px;
-          height: 90px;
-        }
-        .txt1 { left: 0; }
-      }
       @media (prefers-reduced-motion: reduce) {
         a:after { transition: none; }
       }
@@ -209,8 +190,153 @@
 
       .genai-title { font-weight: 700; font-size: 16px; color: #000000; }
       .genai-desc  { font-size: 13px; color: #444; margin-top: 3px; font-weight: 500; }
+      /* ---------- Mobile (phones) ---------- */
       @media (max-width: 600px) {
-        .genai-grid { grid-template-columns: 1fr; }
+        body { font-weight: 300; font-size: 15px; }
+        .stackedit__html {
+          padding-left: 20px;
+          padding-right: 20px;
+          margin-bottom: 64px;
+        }
+        #main { margin-top: 24px !important; }
+
+        /* Link highlight: background instead of an absolute ::after,
+           so wrapped links don't leave stray green bars */
+        a:after { display: none; }
+        a {
+          background-image: linear-gradient(rgba(51, 255, 153, 0.3), rgba(51, 255, 153, 0.3));
+          background-repeat: no-repeat;
+          background-position: 0 100%;
+          background-size: 100% 40%;
+          -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+        }
+
+        /* Header: photo beside name, links as tappable chips */
+        .header-card {
+          display: grid;
+          grid-template-columns: 84px 1fr;
+          column-gap: 16px;
+          row-gap: 2px;
+          align-items: center;
+        }
+        .header-card > div { display: contents; }
+        .header-card .portrait {
+          grid-row: 1 / span 2;
+          width: 84px;
+          height: 84px;
+          object-fit: cover;
+          border-radius: 14px;
+        }
+        .header-card .name {
+          font-size: 22px;
+          font-weight: 400;
+          line-height: 1.3;
+          align-self: end;
+          color: #000;
+        }
+        .header-card > div > div:nth-child(2) {
+          align-self: start;
+          color: #555;
+          font-size: 15px;
+        }
+        .header-card .links {
+          grid-column: 1 / -1;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-top: 16px;
+          font-size: 13px;
+        }
+        .header-card .links .sep { display: none; }
+        .header-card .links a {
+          background: #f6f6f6;
+          border: 1px solid #e8e8e8;
+          border-radius: 999px;
+          padding: 5px 12px;
+          line-height: 1.4;
+          text-decoration: none;
+          color: #222;
+          font-weight: 400;
+        }
+
+        /* Section titles */
+        .xtitle { font-size: 20px; margin: 34px 0 14px; }
+        .header-card + br + .xtitle { margin-top: 18px; }
+
+        /* Lists: drop desktop indent and tall line-height */
+        .txt1 { left: 0; }
+        .txt1 ul {
+          list-style: none;
+          padding-left: 0;
+          margin: 0;
+          line-height: 1.6 !important;
+        }
+        #Biography + .txt1 ul { line-height: 1.75 !important; }
+
+        /* Work / education: text left, small logo right */
+        .txt1 li + li { border-top: 1px solid #f0f0f0; }
+        .work-item,
+        .education-item {
+          flex-direction: row;
+          align-items: center;
+          gap: 14px;
+          margin: 0;
+          padding: 14px 0;
+        }
+        .work-info,
+        .education-info { max-width: none; flex: 1; min-width: 0; }
+        .work-title,
+        .education-title { color: #111; font-weight: 600; }
+        .work-date,
+        .education-date { font-size: 13px; color: #888; }
+        .work-image,
+        .education-image { margin: 0; }
+        .work-image img,
+        .company-logo { width: 72px; margin-left: 0; }
+        .education-image img { width: 52px; }
+
+        /* GenAI cards */
+        .genai-grid { grid-template-columns: 1fr; gap: 12px; }
+        .genai-card { padding: 14px 16px; }
+        .genai-logo { width: 44px; height: 44px; }
+
+        /* Research / side games: image on top, text below */
+        #Research + br,
+        #Side-Games + br,
+        .posts + br { display: none; }
+        .posts > .post {
+          box-sizing: border-box;
+          padding: 0 0 0 14px;
+          margin: 0 0 28px;
+        }
+        .posts .teaser,
+        .posts .teaser[style] {
+          float: none;
+          display: block;
+          width: 100% !important;
+          height: auto !important;
+          aspect-ratio: 16 / 9;
+          object-fit: cover;
+          margin: 0 0 12px;
+          border-radius: 8px;
+          background: #f2f2f2;
+        }
+        .entry { left: 0; margin-top: 4px; font-size: 14px; line-height: 1.6; }
+        .papertitle {
+          font-size: 16px;
+          line-height: 1.4;
+          margin-bottom: 6px;
+          color: #111;
+        }
+
+        /* Misc: hanging indent after the emoji */
+        .txtmisc ul { line-height: 1.7 !important; margin: 0; }
+        .txtmisc li {
+          padding-left: 1.9em;
+          text-indent: -1.9em;
+          margin-bottom: 8px;
+        }
       }
     </style>
   </head>
@@ -227,10 +353,10 @@
     <div class="name">Boyu Zhang（张博宇）</div>
     <div>Researcher at Alibaba</div>
     <span class="links">
-      <a href="mailto:luciferboboqwq@163.com">✉️Email</a>  |  
-      <a target="_blank" href="https://github.com/Luciferbobo">🚀Github</a> |  
-      <a target="_blank" href="https://steamcommunity.com/id/thatbobo/">🎮Steam</a> |  
-      <a target="_blank" href="https://www.linkedin.com/in/awabobo/">🧑‍💻LinkedIn</a> |  
+      <a href="mailto:luciferboboqwq@163.com">✉️Email</a>  <span class="sep">|</span>
+      <a target="_blank" href="https://github.com/Luciferbobo">🚀Github</a> <span class="sep">|</span>
+      <a target="_blank" href="https://steamcommunity.com/id/thatbobo/">🎮Steam</a> <span class="sep">|</span>
+      <a target="_blank" href="https://www.linkedin.com/in/awabobo/">🧑‍💻LinkedIn</a> <span class="sep">|</span>
       <a target="_blank" href="https://scholar.google.com/citations?user=0RpbcxYAAAAJ&hl=zh-CN">📖Google Scholar</a>
     </span>
   </div>
