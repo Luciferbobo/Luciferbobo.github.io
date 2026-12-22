@@ -296,37 +296,60 @@
         .company-logo { width: 72px; margin-left: 0; }
         .education-image img { width: 52px; }
 
-        /* GenAI cards */
-        .genai-grid { grid-template-columns: 1fr; gap: 12px; }
-        .genai-card { padding: 14px 16px; }
-        .genai-logo { width: 44px; height: 44px; }
+        /* GenAI cards: two per row, logo left, text right */
+        .genai-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+        .genai-card {
+          flex-direction: row;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 10px;
+          border-radius: 12px;
+          min-width: 0;
+        }
+        .genai-logo { width: 40px; height: 40px; flex-shrink: 0; }
+        .genai-info { flex: 1; min-width: 0; text-align: left; }
+        .genai-title { font-size: 13px; line-height: 1.25; letter-spacing: -0.1px; }
+        .genai-desc { font-size: 10.5px; line-height: 1.35; margin-top: 3px; }
 
-        /* Research / side games: image on top, text below */
+        /* Research / side games: half-width image + title side by side,
+           details full width underneath */
         #Research + br,
         #Side-Games + br,
         .posts + br { display: none; }
         .posts > .post {
           box-sizing: border-box;
+          display: grid;
+          grid-template-columns: 46% 1fr;
+          column-gap: 14px;
+          align-items: center;
           padding: 0 0 0 14px;
-          margin: 0 0 28px;
+          margin: 0 0 26px;
         }
+        .posts > .post > div[style*="clear"] { display: none; }
         .posts .teaser,
         .posts .teaser[style] {
+          grid-column: 1;
+          grid-row: 1;
           float: none;
           display: block;
           width: 100% !important;
           height: auto !important;
-          aspect-ratio: 16 / 9;
+          aspect-ratio: 4 / 3;
           object-fit: cover;
-          margin: 0 0 12px;
+          margin: 0 0 10px;
           border-radius: 8px;
           background: #f2f2f2;
         }
+        .posts > .post > .papertitle {
+          grid-column: 2;
+          grid-row: 1;
+          margin: 0 0 10px;
+        }
+        .posts > .post > .entry:not(.papertitle) { grid-column: 1 / -1; }
         .entry { left: 0; margin-top: 4px; font-size: 14px; line-height: 1.6; }
         .papertitle {
-          font-size: 16px;
-          line-height: 1.4;
-          margin-bottom: 6px;
+          font-size: 15px;
+          line-height: 1.35;
           color: #111;
         }
 
@@ -337,6 +360,15 @@
           text-indent: -1.9em;
           margin-bottom: 8px;
         }
+      }
+
+      /* Narrow phones (e.g. 360px): tighten GenAI cards so text keeps 2 lines */
+      @media (max-width: 375px) {
+        .genai-grid { gap: 8px; }
+        .genai-card { gap: 8px; padding: 11px 8px; }
+        .genai-logo { width: 34px; height: 34px; }
+        .genai-title { font-size: 12px; letter-spacing: -0.2px; }
+        .genai-desc { font-size: 10px; letter-spacing: -0.1px; }
       }
     </style>
   </head>
@@ -382,6 +414,27 @@
 
 <div id="GenAI" class="xtitle">✨ Make Gen AI great again!</div>
 <div class="genai-grid">
+  <a class="genai-card" target="_blank" href="https://www.heygen.com/models/heygen-avatar-6">
+    <img class="genai-logo" src="img/heygen.png" alt="HeyGen Logo" loading="lazy" decoding="async">
+    <div class="genai-info">
+      <div class="genai-title">Avatar VI</div>
+      <div class="genai-desc">The most realistic avatar model ever</div>
+    </div>
+  </a>
+  <a class="genai-card" target="_blank" href="https://www.heygen.com/models/heygen-video">
+    <img class="genai-logo" src="img/heygen.png" alt="HeyGen Logo" loading="lazy" decoding="async">
+    <div class="genai-info">
+      <div class="genai-title">HeyGen Video</div>
+      <div class="genai-desc">Video generation foundation model</div>
+    </div>
+  </a>
+  <a class="genai-card" target="_blank" href="https://www.happywan.com/">
+    <img class="genai-logo" src="img/happywan.svg" alt="HappyWan Logo" loading="lazy" decoding="async">
+    <div class="genai-info">
+      <div class="genai-title">HappyWan</div>
+      <div class="genai-desc">Video generation foundation model</div>
+    </div>
+  </a>
   <a class="genai-card" target="_blank" href="https://happyhorse.com/">
     <img class="genai-logo" src="img/happyhorse.png" alt="HappyHorse Logo" loading="lazy" decoding="async">
     <div class="genai-info">
