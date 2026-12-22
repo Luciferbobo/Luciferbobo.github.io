@@ -85,6 +85,11 @@
         margin: 5px auto 0;
         width: 100%;
       }
+      /* Desktop: keep paper text beside the teaser even when it runs long */
+      @media (min-width: 601px) {
+        .posts > .post > .entry { left: 0; margin-left: 181px; width: auto; }
+      }
+      .posts .teaser.fig { box-sizing: border-box; border: 1px solid #e6e6e6; border-radius: 4px; }
       .posts > .post {
         border-bottom: 0;
         padding: 10px 0 0;
@@ -587,6 +592,38 @@
 
 
     <article class="post">
+      <img class="teaser" src="img/kit_teaser.gif" alt="KiT teaser" loading="lazy" decoding="async">
+      <div class="papertitle entry">KiT: A Foundation Model for Financial Time-Series Forecasting using Diffusion Transformers</div>
+      <div class="entry">
+        <b>Boyu Zhang</b>, Haorui Li.
+      </div>
+      <div class="entry">
+        <i>International Conference on Learning Representations (<b>ICLR</b>)</i>, <i>2027</i>
+      </div>
+      <div class="entry">
+        <a class="links" target="_blank" href="https://arxiv.org/abs/2609.34507" rel="paperurl">arXiv</a>
+        /
+        <a target="_blank" href="https://github.com/Luciferbobo/KiT">Github</a>
+      </div>
+      <div style="clear:both"></div>
+    </article>
+
+    <article class="post">
+      <img class="teaser fig" src="img/sage_teaser.jpg" alt="SAGE teaser" loading="lazy" decoding="async">
+      <div class="papertitle entry">SAGE: Subspace Alignment for Classifier-Free Guidance in Mixture-of-Experts Diffusion Models</div>
+      <div class="entry">
+        <b>Boyu Zhang</b>, Yangming Cheng, Ning Zhang, Pengfei Liu, Weijie Li, Yifan Gao, Hangyu Li, Litong Gong.
+      </div>
+      <div class="entry">
+        <i>International Conference on Learning Representations (<b>ICLR</b>)</i>, <i>2027</i>
+      </div>
+      <div class="entry">
+        <a class="links" target="_blank" href="https://arxiv.org/abs/2609.34525" rel="paperurl">arXiv</a>
+      </div>
+      <div style="clear:both"></div>
+    </article>
+
+    <article class="post">
       <img class="teaser" src="img/S21.gif" alt="DetRF teaser" loading="lazy" decoding="async">
       <div class="papertitle entry">Detachable Novel Views Synthesis of Dynamic Scenes Using Distribution-Driven Neural Radiance Fields</div>
       <div class="entry">
@@ -604,7 +641,7 @@
     </article>
 
     <article class="post">
-      <img class="teaser" src="img/SSR.gif" alt="SSR teaser" loading="lazy" decoding="async">
+      <img class="teaser" src="img/ssr_six_scenes.gif" alt="SSR teaser" loading="lazy" decoding="async">
       <div class="papertitle entry">High-Quality Real-Time Rendering Using Subpixel Sampling Reconstruction</div>
       <div class="entry">
         <b>Boyu Zhang</b>, Hongliang Yuan, Mingyan Zhu, <a target="_blank" href="http://staff.ustc.edu.cn/~lgliu/">Ligang Liu</a>, <a target="_blank" href="https://juewang725.github.io/">Jue Wang</a>.
